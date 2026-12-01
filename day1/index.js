@@ -26,7 +26,7 @@ const example = `57
 76`;
 
 // Contraptions, gizmos, and apparatuses are most common
-// Find the most common IDs in the list
+// Find the most common IDs in the list, then multiply
 function freqs(xs) {
   const counts = new Map();
   for (const x of xs) {
@@ -56,3 +56,20 @@ part1(example);
 const fs = require("node:fs");
 
 part1(fs.readFileSync("input", "utf8"));
+
+// Find the 3 least common IDs in the list, then multiply
+function part2(input) {
+  return [...freqs(input.split("\n")).entries()]
+    .sort(([idA, countA], [idB, countB]) => {
+      // sort the list ascending by count
+      if (countB < countA) return 1;
+      if (countA < countB) return -1;
+      return 0;
+    })
+    .slice(0, 3)
+    .reduce((answer, [id, _count]) => answer * parseInt(id), 1);
+}
+
+part2(example);
+
+part2(fs.readFileSync("input", "utf8"));
