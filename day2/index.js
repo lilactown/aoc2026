@@ -1,8 +1,12 @@
 const waypoints = ["r", "o", "y", "g", "b", "v"];
 function distance(a, b) {
+  // starting at index of a, move forward one position in the waypoints array
+  // until we reach b, counting each move. if we move to the end of the array,
+  // wrap around.
+  if (a === b) return 6; // distance between self is always 6
   const m = waypoints.length;
   let i = waypoints.indexOf(a),
-    x, // don't initialize x until we're in the loop to avoid a == b -> 0
+    x = waypoints[i],
     d = 0;
   while (x !== b) {
     i++;
