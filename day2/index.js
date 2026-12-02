@@ -32,10 +32,6 @@ fs = require("node:fs");
 
 part1(fs.readFileSync("input", "utf8"));
 
-function travel(start, d) {
-  return waypoints[(waypoints.indexOf(start) + d) % waypoints.length];
-}
-
 function moveElementByIndex(array, from, to) {
   const [el] = array.splice(from, 1);
   array.splice(to, 0, el);
@@ -43,14 +39,33 @@ function moveElementByIndex(array, from, to) {
 }
 
 function part2(input) {
-  let program = input.split("");
+  const program = input.split("");
 
-  // naively rearrange program by looping for each position
-  for (let i = 0; i < program.length; i++) {
-    const el = program[i];
-    // for each element until the end of the program
-    // find the next element with the highest travel
-    // move that element immediately after the current one
-    // continue
+  // for each element until the end of the program
+  // find the next element with the highest travel
+  // move that element immediately after the current one
+  // continue
+  for (let i = -1; i < program.length - 1; i++) {
+    const el = i >= 0 ? program[i] : "r"; // initial position "r"
+    let farthest = i + 1;
+    let d = distance(el, program[farthest]);
+
+    for (let j = i + 2; j < program.length; j++) {
+      const dnext = distance(el, program[j]);
+      if (d < dnext) {
+        d = dnext;
+        farthest = j;
+      }
+    }
+    moveElementByIndex(program, farthest, i + 1);
   }
+
+  return part1(program.join(""));
 }
+
+part2("rybryb"); // rrbbyy, 32
+part2("vrvbvg"); // rvvvbg, 33
+part2("groovyyoyo"); // 55
+part2("roygbvroygbvroygbv"); // 103
+
+part2(fs.readFileSync("input", "utf8"));
