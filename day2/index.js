@@ -80,6 +80,19 @@ function part2(input) {
   return part1(program);
 }
 
+// insight: the rearrangement is simply the program sorted by the distance of
+// each element from the initial position "r"
+function part2(input) {
+  const program = input.split("").sort((a, b) => {
+    const dA = distance("r", a);
+    const dB = distance("r", b);
+    if (dA < dB) return 1;
+    if (dB < dA) return -1;
+    return 0;
+  });
+  return part1(program);
+}
+
 part2("rybryb"); // rrbbyy, 32
 part2("vrvbvg"); // rvvvbg, 33
 part2("groovyyoyo"); // 55
