@@ -16,15 +16,28 @@ function distance(a, b) {
   return d;
 }
 
-function part1(input) {
+function part1(program) {
+  if (typeof program === "string") {
+    program = program.split("");
+  }
   let d = 0;
   let pos = "r";
-  for (const next of input.split("")) {
+  for (const next of program) {
     d += distance(pos, next);
     pos = next;
   }
 
   return d;
+}
+
+// recursive
+function part1(program, d = 0, current = "r") {
+  if (typeof program === "string") {
+    program = program.split("");
+  }
+  if (program.length === 0) return d;
+  const next = program[0];
+  return part1(program.slice(1), d + distance(current, next), next);
 }
 
 part1("obbvb");
@@ -64,7 +77,7 @@ function part2(input) {
     moveElementByIndex(program, farthest, i + 1);
   }
 
-  return part1(program.join(""));
+  return part1(program);
 }
 
 part2("rybryb"); // rrbbyy, 32
